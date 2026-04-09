@@ -16,7 +16,11 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie01_StudenciZWarszawy()
     {
-        throw Niezaimplementowano(nameof(Zadanie01_StudenciZWarszawy));
+        var query = from s in DaneUczelni.Studenci 
+            where s.Miasto.Equals("Warsaw") 
+            select $"{s.NumerIndeksu}, {s.Imie}, {s.Nazwisko}, {s.Miasto}";
+    
+        return query;
     }
 
     /// <summary>
@@ -30,7 +34,10 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie02_AdresyEmailStudentow()
     {
-        throw Niezaimplementowano(nameof(Zadanie02_AdresyEmailStudentow));
+        var query = from s in DaneUczelni.Studenci
+            select $"{s.Email}";
+    
+        return query;
     }
 
     /// <summary>
@@ -45,7 +52,11 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie03_StudenciPosortowani()
     {
-        throw Niezaimplementowano(nameof(Zadanie03_StudenciPosortowani));
+        var query = from s in DaneUczelni.Studenci
+            orderby s.Nazwisko, s.Imie
+            select $"{s.NumerIndeksu}, {s.Imie}, {s.Nazwisko}";
+        
+        return query;
     }
 
     /// <summary>
@@ -60,7 +71,12 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie04_PierwszyPrzedmiotAnalityczny()
     {
-        throw Niezaimplementowano(nameof(Zadanie04_PierwszyPrzedmiotAnalityczny));
+        var przedmiot = DaneUczelni.Przedmioty
+            .Where(p => p.Kategoria == "Analytics")
+            .Select(p => $"{p.Nazwa}, {p.DataStartu}")
+            .FirstOrDefault();
+
+        return new[] { przedmiot ?? "Nie znaleziono przedmiotu z kategorii Analytics" };
     }
 
     /// <summary>
@@ -77,6 +93,10 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie05_CzyIstniejeNieaktywneZapisanie()
     {
+        var isActiveSubject = DaneUczelni.Zapisy
+            .Any(z => z.CzyAktywny);
+
+        //return new [] $"{isActiveSubject}"
         throw Niezaimplementowano(nameof(Zadanie05_CzyIstniejeNieaktywneZapisanie));
     }
 

@@ -334,7 +334,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie15_ProwadzacyILiczbaPrzedmiotow()
     {
-        throw Niezaimplementowano(nameof(Zadanie15_ProwadzacyILiczbaPrzedmiotow));
+        var workerSubjectCount = DaneUczelni.Prowadzacy
+            .GroupJoin(
+                DaneUczelni.Przedmioty,
+                p => p.Id,
+                s => s.ProwadzacyId,
+                (p, s) => $"{p.Imie}, {p.Nazwisko}, {s.Count()}"
+            );
+        
+        return  workerSubjectCount;
     }
 
     /// <summary>
@@ -351,7 +359,17 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie16_NajwyzszaOcenaKazdegoStudenta()
     {
-        throw Niezaimplementowano(nameof(Zadanie16_NajwyzszaOcenaKazdegoStudenta));
+        var higestMarkOfStudents = DaneUczelni.Zapisy
+            .Where(z => z.OcenaKoncowa != null)
+            .Join(
+                DaneUczelni.Studenci,
+                z => z.StudentId,
+                s => s.Id,
+                (z, s) => new { s.Imie, s.Nazwisko, z.OcenaKoncowa }
+            )
+            .Select(group => $"{group.Imie}, {group.Nazwisko}, {group.Max(x => x.OcenaKoncowa!.Value)}");
+        
+        return higestMarkOfStudents;
     }
 
     /// <summary>
